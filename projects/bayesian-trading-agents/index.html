@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian trading agents for Figgie: Pranav Gupta</title>
+<meta name="description" content="Bayesian market-making agents for Figgie, Jane Street's card-trading game: exact posterior inference, exact card values, two-sided quoting and learning from trades, measured over 239,000 seeded games with 95% confidence intervals.">
+<meta name="author" content="Pranav Gupta">
+<link rel="canonical" href="https://pranavgupta184.github.io/projects/bayesian-trading-agents/">
+<meta property="og:title" content="Bayesian trading agents for Figgie">
+<meta property="og:description" content="Exact Bayesian inference, market making and learning from trades, measured over 239,000 seeded games.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pranavgupta184.github.io/projects/bayesian-trading-agents/">
+<meta property="og:image" content="https://pranavgupta184.github.io/projects/bayesian-trading-agents/figures/e4_headline.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="../../">Pranav Gupta</a>
+    <nav class="nav" aria-label="Page">
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#play">Play</a>
+      <a class="btn btn-sm" href="https://github.com/PranavGupta184/bayesian-trading-agents">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap cs-head" aria-labelledby="title">
+    <p class="crumb"><a href="../../">Home</a> / Projects</p>
+    <h1 id="title">Bayesian trading agents for Figgie</h1>
+    <p class="lede">What wins at a trading game, and why. Agents that infer the hidden deck exactly, value cards exactly, make two-sided markets and learn from other players’ trades, each idea measured on its own.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/PranavGupta184/bayesian-trading-agents">Source code</a>
+      <a class="btn btn-line" href="https://github.com/PranavGupta184/bayesian-trading-agents/blob/main/report/report.md">Technical report</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Built</dt><dd>December 2026, on a laptop with no GPU</dd></div>
+      <div><dt>Stack</dt><dd>Python 3.13, NumPy, pytest, Hypothesis, matplotlib</dd></div>
+      <div><dt>Evidence</dt><dd>About 239,000 seeded games, 120+ tests</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="game-title">
+    <h2 class="sec-h" id="game-title">The game</h2>
+    <div class="sec-body prose">
+      <p>Figgie is a card-trading game Jane Street designed to teach trading. Four players each get 10 cards from a 40-card deck with one 12-card suit, two 10-card suits and one 8-card suit. Nobody knows which suit is which. The goal suit is the suit of the same colour as the 12-card suit, so it has 8 or 10 cards.</p>
+      <p>Each player antes $50 into a $200 pot. At the end, every goal card pays $10 and the rest of the pot goes to whoever holds the most goal cards. During the game, players post bids and offers for single cards and hit each other’s quotes. Every trade is public.</p>
+      <p>Winning takes the four things trading firms test for: probability (which suit is the goal?), valuation (what is one more card worth to me?), market making (at what prices should I quote?) and adverse selection (what do other players’ trades tell me?).</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="method" aria-labelledby="method-title">
+    <h2 class="sec-h" id="method-title">How it works</h2>
+    <div class="sec-body prose">
+      <ol>
+        <li><b>Exact posterior from my own hand.</b> Only 12 deck layouts exist. With a uniform prior the likelihood is multivariate hypergeometric, so the posterior is a product of binomial coefficients, computed exactly.</li>
+        <li><b>Exact card values.</b> One more card of a suit is worth P(goal) × $10 plus the expected change in my share of the bonus pot. The bonus term is enumerated exactly over every way the unseen goal cards can be split among the opponents. Buy and sell values differ because the bonus is a step function.</li>
+        <li><b>Learning from trades.</b> A player can only sell cards they hold, so each player’s lowest running flow in a suit is a lower bound on their dealt hand. These bounds are folded into an exact enumeration over opponents’ count matrices, about 82,000 cases in 7 ms with NumPy.</li>
+        <li><b>Market making.</b> Bid ⌊buy value − h⌋ and ask ⌈sell value + h⌉, with half-spread h = $6 + 0.25 × the value’s standard deviation. The agent pennies competing quotes, never crosses its own and takes any edge above $0.25.</li>
+        <li><b>Rigorous evaluation.</b> Seat rotation, common random numbers for paired differences, 95% confidence intervals, and parameters tuned only on separate deals (seeds 100000 and up).</li>
+      </ol>
+      <p class="eq">P(layout | hand) ∝ ∏<sub>s</sub> C(n<sub>s</sub>(layout), h<sub>s</sub>)</p>
+      <p>Example: holding ♠2 ♣1 ♥5 ♦2 gives P(goal = ♦) = 0.494. Many hearts make hearts likely to be the 12-card suit, so diamonds are likely the goal. If another player then sells five hearts, P(goal = ♦) rises to 0.943, and a diamond’s value from $22.29 to $39.09.</p>
+      <h3>Validation</h3>
+      <p>The level-2 update matches level 1 to 10<sup>−12</sup> when there are no trades, matches an independent pure-Python enumeration with exact fractions to 10<sup>−12</sup>, and agrees with rejection sampling within four standard errors. The engine checks its invariants (40 cards, conservation of money) after every tick, with Hypothesis property tests on top. Every game replays bit for bit from its seed.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="demo-title">
+    <h2 class="sec-h" id="demo-title">Try it</h2>
+    <div class="sec-body">
+      <div class="fg" aria-labelledby="fg-title">
+        <div class="fg-top">
+          <h3 id="fg-title" class="sr-only">Figgie belief demo</h3>
+          <p>A random 10-card hand from a real Figgie deal, with the agents’ exact belief about the goal suit. Reveal the deck to check it, or simulate many deals to see how often the best guess is right.</p>
+        </div>
+        <table class="fg-table">
+          <thead><tr><th scope="col">Suit</th><th scope="col" colspan="2">Your hand</th><th scope="col">Chance it is the goal suit</th></tr></thead>
+          <tbody>
+            <tr data-suit="spades"><th scope="row" class="fg-s">♠<span class="sr-only"> spades</span></th><td class="fg-pips" aria-hidden="true"></td><td class="fg-n">0</td><td class="fg-pc"><span class="fg-bar"><i></i></span><span class="fg-p">0%</span></td></tr>
+            <tr data-suit="clubs"><th scope="row" class="fg-s">♣<span class="sr-only"> clubs</span></th><td class="fg-pips" aria-hidden="true"></td><td class="fg-n">0</td><td class="fg-pc"><span class="fg-bar"><i></i></span><span class="fg-p">0%</span></td></tr>
+            <tr data-suit="hearts" class="red"><th scope="row" class="fg-s">♥<span class="sr-only"> hearts</span></th><td class="fg-pips" aria-hidden="true"></td><td class="fg-n">0</td><td class="fg-pc"><span class="fg-bar"><i></i></span><span class="fg-p">0%</span></td></tr>
+            <tr data-suit="diamonds" class="red"><th scope="row" class="fg-s">♦<span class="sr-only"> diamonds</span></th><td class="fg-pips" aria-hidden="true"></td><td class="fg-n">0</td><td class="fg-pc"><span class="fg-bar"><i></i></span><span class="fg-p">0%</span></td></tr>
+          </tbody>
+        </table>
+        <p class="fg-out" aria-live="polite"></p>
+        <div class="fg-actions">
+          <button class="btn" type="button" data-act="deal">Deal a new hand</button>
+          <button class="btn btn-line" type="button" data-act="reveal">Reveal the deck</button>
+          <button class="btn btn-line" type="button" data-act="sim">Simulate 100,000 deals</button>
+        </div>
+        <p class="fg-formula">The same posterior the agents use, ported from Python and checked against it. Over 320,000 forecasts its expected calibration error is 0.13 percentage points.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="results" aria-labelledby="results-title">
+    <h2 class="sec-h" id="results-title">Results</h2>
+    <div class="sec-body prose">
+      <h3>The full agent against each field</h3>
+      <p>10,000 games per row: 2,500 deals, each played four times with the seats rotated. Starting stack $350, ante $50. Zero illegal actions in every game.</p>
+      <figure class="plate">
+        <img src="figures/e4_headline.png" width="1200" height="637" alt="Bar chart of the full agent's profit per deal with 95% confidence intervals: +134.11 against three Random players, +66.21 against Random, Heuristic and BayesTaker, +30.13 against three Heuristic players, +21.90 against three BayesTakers, and −0.27, a draw, against three BayesMM agents.">
+        <figcaption>BayesMM is the same agent without learning from trades. Against it the result is a draw, −0.27 [−0.60, 0.05].</figcaption>
+      </figure>
+
+      <h3>What each idea is worth</h3>
+      <p>An ablation, adding one component at a time. Each cell is a paired difference on identical deals, in dollars per deal, with a 95% confidence interval.</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th scope="col">Component added</th><th scope="col" class="num">vs 3 Heuristic</th><th scope="col" class="num">vs mixed field</th><th scope="col" class="num">vs 3 BayesTaker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Exact posterior instead of the rule of thumb</th><td class="num">+1.95 <span class="muted">[0.88, 3.03]</span></td><td class="num">+31.15 <span class="muted">[29.36, 32.95]</span></td><td class="num">+1.31 <span class="muted">[−0.95, 3.57]</span></td></tr>
+            <tr><th scope="row">Bonus-pot term in card values</th><td class="num">+21.35 <span class="muted">[19.91, 22.79]</span></td><td class="num">+14.46 <span class="muted">[12.98, 15.94]</span></td><td class="num">0.00</td></tr>
+            <tr><th scope="row">Quoting a two-sided market</th><td class="num">+1.20 <span class="muted">[0.28, 2.12]</span></td><td class="num">+6.48 <span class="muted">[5.23, 7.73]</span></td><td class="num">+21.83 <span class="muted">[20.86, 22.79]</span></td></tr>
+            <tr><th scope="row">Learning from trades</th><td class="num">+5.00 <span class="muted">[3.21, 6.78]</span></td><td class="num">+8.42 <span class="muted">[6.91, 9.94]</span></td><td class="num">+0.39 <span class="muted">[0.14, 0.63]</span></td></tr>
+            <tr><th scope="row">Inventory skew (Avellaneda–Stoikov)</th><td class="num">−0.11 <span class="muted">[−0.39, 0.17]</span></td><td class="num">−0.53 <span class="muted">[−1.18, 0.13]</span></td><td class="num">−2.11 <span class="muted">[−2.86, −1.35]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The inventory skew never helped, and it stays in the table: Figgie’s exact marginal values already depend on holdings, so the skew double-counts.</p>
+
+      <h3>Spread and adverse selection</h3>
+      <div class="plates">
+        <figure class="plate">
+          <img src="figures/e3_spread.png" loading="lazy" alt="Line chart of profit per deal against the market maker's base half-spread for several opponent fields. Against informed takers profit peaks at a half-spread of 4 to 6 dollars.">
+          <figcaption>Against informed takers, profit peaks at a $4–6 half-spread. Tighter quotes get picked off and wider ones rarely trade.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="figures/e3_adverse_selection.png" loading="lazy" alt="Chart of per-trade markouts by counterparty at different half-spreads. Against BayesTaker the markout rises from 0.65 dollars at a 1 dollar spread to 4.01 dollars at 6 dollars.">
+          <figcaption>Per-trade markouts against an informed BayesTaker rise from +$0.65 at a $1 half-spread to +$4.01 at $6.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Calibration and head-to-head</h3>
+      <div class="plates">
+        <figure class="plate">
+          <img src="figures/e1_calibration.png" loading="lazy" alt="Reliability diagram: predicted probability of the goal suit against observed frequency, lying on the diagonal.">
+          <figcaption>Predicted against observed frequency over 320,000 forecasts. Learning from trades lifts “goal suit ranked first” from 38% to 56%.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="figures/e4_head_to_head.png" loading="lazy" alt="Head-to-head matrix of two-versus-two results between agents, showing the ranking Random, Heuristic, BayesTaker, then BayesMM roughly equal to Full.">
+          <figcaption>Two against two, the ranking is strict: Random, Heuristic, BayesTaker, then BayesMM and Full level. Full wins 14 of 20 three-opponent mixes, including all 10 drawn from the baselines.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="learned-title">
+    <h2 class="sec-h" id="learned-title">What I learned</h2>
+    <div class="sec-body prose">
+      <ul>
+        <li><b>Exact beats approximate when the state space is small.</b> An early Monte Carlo version had a standard error of about $1.80, larger than the $1 trading threshold. Computing everything exactly removed that noise.</li>
+        <li><b>The edge is in the bonus, not the probability.</b> P(goal) alone barely beats a rule of thumb against heuristic players. Valuing the pot correctly is worth +$21 a deal.</li>
+        <li><b>Market making is a liquidity business.</b> Quoting adds little where others already quote, and it is decisive where nobody does.</li>
+        <li><b>Spread width is a measurable defence against adverse selection.</b></li>
+        <li><b>Negative results are results.</b> The inventory skew never helped, level-2 beliefs are slightly less calibrated than level 1 (1.1 against 0.13 percentage points) because they ignore why players trade, and against a field of market makers trade learning adds nothing measurable.</li>
+      </ul>
+      <h3>Limitations and next steps</h3>
+      <p>The opponents are simulated, and the heuristic models a novice, not a strong player. Time is discrete (200 ticks), where real Figgie rewards speed. The natural next step is level 3: reading opponents’ quotes as signals of their beliefs. The spread experiment shows where it would pay, since heuristic bids carry private information that costs the agent $3 to $4 a trade.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="play" aria-labelledby="play-title">
+    <h2 class="sec-h" id="play-title">Play the bots</h2>
+    <div class="sec-body prose">
+      <p>Every table and figure regenerates from the repository, and you can play Figgie in your terminal against three of the agents. Type <code>hint</code> to see what the Bayesian agent would believe in your seat.</p>
+<pre><code>git clone https://github.com/PranavGupta184/bayesian-trading-agents
+cd bayesian-trading-agents
+uv sync
+uv run python -m btagents.play --level hard</code></pre>
+      <p>Run <code>make test</code> for the test suite and <code>make experiments</code> to reproduce every number on this page.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/PranavGupta184/bayesian-trading-agents">Open the repository</a>
+        <a class="btn btn-line" href="../../">Back to home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 Pranav Gupta</span>
+  <a href="mailto:guptapranav404@gmail.com">guptapranav404@gmail.com</a>
+</footer>
+
+<script src="../../figgie.js"></script>
+<script src="../../main.js"></script>
+</body>
+</html>
