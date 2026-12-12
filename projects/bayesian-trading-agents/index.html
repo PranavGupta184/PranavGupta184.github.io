@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top dark">
   <div class="wrap top-bar">
     <a class="brand" href="../../">Pranav Gupta</a>
     <nav class="nav" aria-label="Page">
@@ -37,6 +37,7 @@
 </header>
 
 <main id="main">
+  <div class="hero dark">
   <section class="wrap cs-head" aria-labelledby="title">
     <p class="crumb"><a href="../../">Home</a> / Projects</p>
     <h1 id="title">Bayesian trading agents for Figgie</h1>
@@ -51,6 +52,7 @@
       <div><dt>Evidence</dt><dd>About 239,000 seeded games, 120+ tests</dd></div>
     </dl>
   </section>
+  </div>
 
   <section class="wrap sec" aria-labelledby="game-title">
     <h2 class="sec-h" id="game-title">The game</h2>
@@ -78,12 +80,14 @@
     </div>
   </section>
 
+  <div class="band-tint">
   <section class="wrap sec" aria-labelledby="demo-title">
     <h2 class="sec-h" id="demo-title">Try it</h2>
     <div class="sec-body">
       <div class="fg" aria-labelledby="fg-title">
+        <div class="fg-head"><h3 id="fg-title">Figgie belief demo</h3><span class="fg-live">Runs in your browser</span></div>
+        <div class="fg-body">
         <div class="fg-top">
-          <h3 id="fg-title" class="sr-only">Figgie belief demo</h3>
           <p>A random 10-card hand from a real Figgie deal, with the agents’ exact belief about the goal suit. Reveal the deck to check it, or simulate many deals to see how often the best guess is right.</p>
         </div>
         <table class="fg-table">
@@ -102,10 +106,12 @@
           <button class="btn btn-line" type="button" data-act="sim">Simulate 100,000 deals</button>
         </div>
         <p class="fg-formula">The same posterior the agents use, ported from Python and checked against it. Over 320,000 forecasts its expected calibration error is 0.13 percentage points.</p>
+        </div>
       </div>
     </div>
   </section>
 
+  </div>
   <section class="wrap sec" id="results" aria-labelledby="results-title">
     <h2 class="sec-h" id="results-title">Results</h2>
     <div class="sec-body prose">
@@ -190,12 +196,14 @@ uv run python -m btagents.play --level hard</code></pre>
   </section>
 </main>
 
+<div class="dark">
 <footer class="wrap foot">
   <span>© 2026 Pranav Gupta</span>
   <a href="mailto:guptapranav404@gmail.com">guptapranav404@gmail.com</a>
 </footer>
+</div>
 
-<script src="../../figgie.js"></script>
-<script src="../../main.js"></script>
+<script src="../../figgie.js?v=2"></script>
+<script src="../../main.js?v=2"></script>
 </body>
 </html>

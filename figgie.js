@@ -87,7 +87,7 @@
         r.n.textContent = hand[s];
         r.bar.style.setProperty('--w', (p[s] * 100).toFixed(2) + '%');
         r.p.textContent = pct(p[s]);
-        r.row.classList.toggle('top', s === top);
+        r.row.classList.toggle('best', s === top);
         r.row.classList.remove('goal', 'twelve');
       });
       state.top = top; state.revealed = false;

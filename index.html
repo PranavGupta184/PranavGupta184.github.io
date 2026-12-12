@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Pranav Gupta","url":"https://pranavgupta184.github.io/","email":"mailto:guptapranav404@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"},"knowsAbout":["Probability","Bayesian inference","Market making","Python","Statistics"],"sameAs":["https://github.com/PranavGupta184","https://www.linkedin.com/in/pranavgupta184"]}
 </script>
@@ -29,7 +29,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top dark">
   <div class="wrap top-bar">
     <a class="brand" href="#main">Pranav Gupta</a>
     <nav class="nav" aria-label="Sections">
@@ -43,7 +43,9 @@
 </header>
 
 <main id="main">
+  <div class="hero dark">
   <section class="wrap intro" aria-labelledby="name">
+    <div>
     <h1 id="name">Pranav Gupta</h1>
     <p class="lede">Computer science student at Nanyang Technological University, Singapore. I like problems that end in a number: probability, statistics and markets.</p>
     <p class="intro-body">I grew up in New Delhi. Most recently I built Bayesian market-making agents for Figgie, Jane Street’s card-trading game, and measured them over 239,000 seeded games. Before that I did research on healthcare knowledge graphs (paper under review), won two national innovation golds and co-founded a climate platform for small businesses.</p>
@@ -53,19 +55,34 @@
       <a class="btn btn-line" href="https://www.linkedin.com/in/pranavgupta184">LinkedIn</a>
       <a class="btn btn-line" href="mailto:guptapranav404@gmail.com">Email</a>
     </div>
+    </div>
+    <figure class="term" aria-label="A Figgie game in the terminal against three of the agents">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>btagents.play --level hard</span></div>
+<pre aria-hidden="true"><span class="k">── Tick 4/200 ── cash</span> <span class="g">$285</span> <span class="k">──</span>
+<span class="k">  suit        hold  best bid    best ask</span>
+  ♠ spades       2  —           <span class="b">$33</span> Bot 2
+  ♣ clubs        2  —           <span class="b">$26</span> Bot 2
+  <span class="r">♥ hearts</span>       3  <span class="b">$1</span> Bot 1    <span class="b">$22</span> Bot 1
+  <span class="r">♦ diamonds</span>     4  —           <span class="b">$14</span> Bot 3
+<span class="g">&gt;</span> buy hearts 9
+<span class="g">&gt;</span> <span class="c"></span></pre>
+      <figcaption>Figgie in my terminal, against three of my agents. <a href="projects/bayesian-trading-agents/#play">Play it yourself</a></figcaption>
+    </figure>
     <dl class="facts">
       <div><dt>Studying</dt><dd>BComp Computer Science, NTU, 2026 to 2030</dd></div>
       <div><dt>Leading</dt><dd>Coding prep at the CCDS Innovation Lab, NTU</dd></div>
       <div><dt>Based in</dt><dd>Singapore, from New Delhi</dd></div>
     </dl>
   </section>
+  </div>
 
+  <div class="band-tint">
   <section class="wrap sec" id="work" aria-labelledby="work-title">
     <h2 class="sec-h" id="work-title">Featured project</h2>
     <div class="sec-body">
       <article class="feature">
         <header class="feature-head">
-          <p class="meta">December 2026. Python, NumPy, pytest, Hypothesis</p>
+          <p class="meta"><span>December 2026</span><span>Python</span><span>NumPy</span><span>pytest</span><span>Hypothesis</span></p>
           <h3>Bayesian trading agents for Figgie</h3>
           <p>Figgie is the card-trading game Jane Street made to teach trading. My agents work out the hidden deck exactly, value each card including the winner-takes-the-rest pot, quote two-sided markets around those values, and learn from other players’ trades. Every claim comes from seeded tournaments with 95% confidence intervals.</p>
           <div class="actions">
@@ -75,8 +92,9 @@
         </header>
 
         <div class="fg" aria-labelledby="fg-title">
+          <div class="fg-head"><h4 id="fg-title">Try the agents’ maths</h4><span class="fg-live">Runs in your browser</span></div>
+          <div class="fg-body">
           <div class="fg-top">
-            <h4 id="fg-title">Try the agents’ maths</h4>
             <p>You hold 10 of 40 cards. One suit has 12 cards, one has 8 and two have 10, but nobody says which. The goal suit is the other suit of the same colour as the 12-card suit. The table shows the agents’ exact belief, computed from your hand.</p>
           </div>
           <table class="fg-table">
@@ -95,6 +113,7 @@
             <button class="btn btn-line" type="button" data-act="sim">Simulate 100,000 deals</button>
           </div>
           <p class="fg-formula">Twelve deck layouts are possible, and P(layout | hand) ∝ ∏<sub>s</sub> C(n<sub>s</sub>, h<sub>s</sub>). This is the agents’ own posterior, ported from Python to JavaScript and checked against it.</p>
+          </div>
         </div>
 
         <figure class="res">
@@ -109,7 +128,7 @@
               <tr style="--v:66.21"><th scope="row">Random, Heuristic, BayesTaker</th><td class="res-bar" aria-hidden="true"><i></i></td><td>+66.21</td><td>[65.12, 67.30]</td></tr>
               <tr style="--v:30.13"><th scope="row">Heuristic</th><td class="res-bar" aria-hidden="true"><i></i></td><td>+30.13</td><td>[28.59, 31.67]</td></tr>
               <tr style="--v:21.90"><th scope="row">BayesTaker</th><td class="res-bar" aria-hidden="true"><i></i></td><td>+21.90</td><td>[21.28, 22.52]</td></tr>
-              <tr style="--v:0"><th scope="row">BayesMM</th><td class="res-bar" aria-hidden="true"><i></i></td><td>−0.27</td><td>[−0.60, 0.05]</td></tr>
+              <tr class="draw" style="--v:0"><th scope="row">BayesMM</th><td class="res-bar" aria-hidden="true"><i></i></td><td>−0.27</td><td>[−0.60, 0.05]</td></tr>
             </tbody>
           </table>
           <p class="note">BayesMM is the same agent without learning from trades, so the last row is a draw. Trade learning needs trades, and wide-quoting market makers trade little.</p>
@@ -123,6 +142,7 @@
       </article>
     </div>
   </section>
+  </div>
 
   <section class="wrap sec" aria-labelledby="proj-title">
     <h2 class="sec-h" id="proj-title">Other projects</h2>
@@ -149,7 +169,7 @@
           <div>
             <h3>HealthAssist AI</h3>
             <p>A symptom checker that sends symptoms and history to Gemini 2.0 Flash through Genkit and returns ranked possible conditions with confidence scores and next steps, validated against a typed schema.</p>
-            <p class="tags">Next.js, TypeScript, Genkit, Gemini</p>
+            <p class="tags"><span>Next.js</span><span>TypeScript</span><span>Genkit</span><span>Gemini</span></p>
             <p class="links"><a href="https://github.com/PranavGupta184/HealthAssist-AI">Source</a></p>
           </div>
         </li>
@@ -158,7 +178,7 @@
           <div>
             <h3>Carbon footprint calculator</h3>
             <p>Turns appliance hours and kilometres travelled into daily, monthly and yearly CO₂ with suggestions to cut it. Built for the web first, then rewritten as a native Android app in Kotlin. It powers the My Carbon Zero workshops.</p>
-            <p class="tags">JavaScript, Chart.js, Kotlin, Android</p>
+            <p class="tags"><span>JavaScript</span><span>Chart.js</span><span>Kotlin</span><span>Android</span></p>
             <p class="links"><a href="https://github.com/PranavGupta184/CarbonFootprintCalculator">Web source</a><a href="https://github.com/PranavGupta184/CarbonCalcMobile">Android source</a></p>
           </div>
         </li>
@@ -167,7 +187,7 @@
           <div>
             <h3>Blackjack</h3>
             <p>My first Python program, a command-line blackjack game. I plan to grow it into a solver for the exact expected value of every decision, checked by Monte Carlo simulation.</p>
-            <p class="tags">Python</p>
+            <p class="tags"><span>Python</span></p>
             <p class="links"><a href="https://github.com/PranavGupta184/BlackJack">Source</a></p>
           </div>
         </li>
@@ -193,10 +213,10 @@
       <div>
         <h3>Awards</h3>
         <ul class="list">
-          <li>Finalist, International Computer Science Competition <span>2025</span></li>
-          <li>Gold medal, Make-in-India National Innovation Challenge, IIIT Delhi <span>2025</span></li>
-          <li>Gold medal, National Innovation Hackathon, IIIT Delhi <span>2024</span></li>
-          <li>Silver medal, National Children’s Science Congress <span>2024</span></li>
+          <li class="medal silver">Finalist, International Computer Science Competition <span>2025</span></li>
+          <li class="medal">Gold medal, Make-in-India National Innovation Challenge, IIIT Delhi <span>2025</span></li>
+          <li class="medal">Gold medal, National Innovation Hackathon, IIIT Delhi <span>2024</span></li>
+          <li class="medal silver">Silver medal, National Children’s Science Congress <span>2024</span></li>
         </ul>
       </div>
       <div>
@@ -225,6 +245,7 @@
     </div>
   </section>
 
+  <div class="contact-band dark">
   <section class="wrap sec" id="contact" aria-labelledby="contact-title">
     <h2 class="sec-h" id="contact-title">Contact</h2>
     <div class="sec-body contact">
@@ -233,14 +254,14 @@
       <p class="links"><a href="https://github.com/PranavGupta184">GitHub</a><a href="https://www.linkedin.com/in/pranavgupta184">LinkedIn</a><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
     </div>
   </section>
+  <footer class="wrap foot">
+    <span>© 2026 Pranav Gupta</span>
+    <span>Singapore, <span id="clock">--:--</span></span>
+  </footer>
+  </div>
 </main>
 
-<footer class="wrap foot">
-  <span>© 2026 Pranav Gupta</span>
-  <span>Singapore, <span id="clock">--:--</span></span>
-</footer>
-
-<script src="figgie.js"></script>
-<script src="main.js"></script>
+<script src="figgie.js?v=2"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
