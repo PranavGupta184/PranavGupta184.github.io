@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=2">
+<link rel="stylesheet" href="../../styles.css?v=3">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +55,7 @@
   </section>
   </div>
 
-  <section class="wrap sec" aria-labelledby="game-title">
+  <section class="wrap sec" id="game" aria-labelledby="game-title">
     <h2 class="sec-h" id="game-title">The game</h2>
     <div class="sec-body prose">
       <p>Figgie is a card-trading game Jane Street designed to teach trading. Four players each get 10 cards from a 40-card deck with one 12-card suit, two 10-card suits and one 8-card suit. Nobody knows which suit is which. The goal suit is the suit of the same colour as the 12-card suit, so it has 8 or 10 cards.</p>
@@ -81,7 +82,7 @@
   </section>
 
   <div class="band-tint">
-  <section class="wrap sec" aria-labelledby="demo-title">
+  <section class="wrap sec" id="demo" aria-labelledby="demo-title">
     <h2 class="sec-h" id="demo-title">Try it</h2>
     <div class="sec-body">
       <div class="fg" aria-labelledby="fg-title">
@@ -164,7 +165,7 @@
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="learned-title">
+  <section class="wrap sec" id="learned" aria-labelledby="learned-title">
     <h2 class="sec-h" id="learned-title">What I learned</h2>
     <div class="sec-body prose">
       <ul>
@@ -203,7 +204,7 @@ uv run python -m btagents.play --level hard</code></pre>
 </footer>
 </div>
 
-<script src="../../figgie.js?v=2"></script>
-<script src="../../main.js?v=2"></script>
+<script src="../../figgie.js?v=3"></script>
+<script src="../../main.js?v=3"></script>
 </body>
 </html>
